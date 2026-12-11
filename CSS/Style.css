@@ -40,11 +40,14 @@ body {
   color: #fff;
   border-radius: 1.2rem;
   overflow: hidden;
+  display: flex;
+  align-items: center;
 }
 
 .hero-img {
   max-height: 260px;
   object-fit: contain;
+  width: 100%;
 }
 
 .btn-cream {
@@ -137,4 +140,16 @@ body {
 
 .ph {
   background: #e8c3ae;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    height: 340px;          
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-img {
+    height: 180px;          
+  }
 }
