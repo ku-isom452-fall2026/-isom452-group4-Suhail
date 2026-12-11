@@ -77,6 +77,8 @@ body {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   padding: 0.3rem;
+  min-width: 0;
+  flex: 1 1 0;
 }
 
 .product-row::-webkit-scrollbar {
