@@ -55,6 +55,55 @@
       </div>
     </div>
 
+    <main class="container-xl py-3">
+      <h1 class="mb-4">Shopping Cart</h1>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th style="width: 140px">Quantity</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ethiopia Blend</td>
+              <td>KWD 14.000</td>
+              <td>
+                <input
+                  class="form-control"
+                  type="number"
+                  value="1"
+                  min="1"
+                  aria-label="Quantity for Ethiopia Blend"
+                />
+              </td>
+              <td><button class="btn btn-outline-dark" type="button">Remove</button></td>
+            </tr>
+            <tr>
+              <td>V60 Dripper Set</td>
+              <td>KWD 17.000</td>
+              <td>
+                <input
+                  class="form-control"
+                  type="number"
+                  value="1"
+                  min="1"
+                  aria-label="Quantity for V60 Dripper Set"
+                />
+              </td>
+              <td><button class="btn btn-outline-dark" type="button">Remove</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fw-bold">Total: KWD 31.000</p>
+      <a class="btn btn-outline-dark" href="coffee-beans.html">Continue Shopping</a>
+      <a class="btn btn-brand" href="checkout.html">Proceed to Checkout</a>
+    </main>
+
     <footer class="site-footer py-4 mt-4">
       <div class="container-xl d-flex align-items-center">
         <h5 class="serif mb-0 me-4">Contact Us</h5>
