@@ -55,6 +55,45 @@
       </div>
     </div>
 
+    <main class="container-xl py-3">
+      <h1 class="mb-4">Login / Register</h1>
+      <div class="row g-4">
+        <form class="col-md-6" action="account.html">
+          <h2 class="h4">Login</h2>
+          <div class="mb-3">
+            <label class="form-label" for="le">Email *</label>
+            <input class="form-control" type="email" id="le" name="le" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="lp">Password *</label>
+            <input class="form-control" type="password" id="lp" name="lp" required />
+          </div>
+          <button class="btn btn-brand" type="submit">Login</button>
+        </form>
+        <form class="col-md-6" action="account.html">
+          <h2 class="h4">Create an account</h2>
+          <div class="mb-3">
+            <label class="form-label" for="rn">Full name *</label>
+            <input class="form-control" type="text" id="rn" name="rn" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="re">Email *</label>
+            <input class="form-control" type="email" id="re" name="re" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="rp">Password *</label>
+            <input class="form-control" type="password" id="rp" name="rp" required aria-describedby="rp-h" />
+            <div id="rp-h" class="form-text">At least 8 characters.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="rc">Confirm password *</label>
+            <input class="form-control" type="password" id="rc" name="rc" required />
+          </div>
+          <button class="btn btn-brand" type="submit">Register</button>
+        </form>
+      </div>
+    </main>
+
 
     <footer class="site-footer py-4 mt-4">
       <div class="container-xl d-flex align-items-center">
