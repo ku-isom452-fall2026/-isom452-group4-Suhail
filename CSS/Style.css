@@ -45,9 +45,14 @@ body {
 }
 
 .hero-img {
-  max-height: 260px;
+  height: 260px;
   object-fit: contain;
   width: 100%;
+}
+
+.hero > .row {
+  width: 100%;
+  margin: 0;
 }
 
 .btn-cream {
