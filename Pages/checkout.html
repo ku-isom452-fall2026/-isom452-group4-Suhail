@@ -68,48 +68,48 @@
     <main class="container-xl py-3">
       <h1 class="mb-4">Checkout</h1>
       <div class="row g-4">
-        <form class="col-md-7" action="#" method="post">
+        <form class="col-md-7" action="#" method="get">
           <h2 class="h4">Delivery details</h2>
           <div class="mb-3">
             <label class="form-label" for="name">Full name *</label
             ><input class="form-control" type="text" id="name" name="name" placeholder="Your name" required />
           </div>
           <div class="mb-3">
-            <label class="form-label" for="phone">Phone number *</label
-            ><input
+            <label class="form-label" for="phone">Phone number *</label>
+            <input
               class="form-control"
               type="tel"
               id="phone"
               name="phone"
               placeholder="e.g. 5xxxxxxx"
               required
-              aria-describedby="phone-h"
-            />
+              aria-describedby="phone-h"/>
             <div id="phone-h" class="form-text">Used only for delivery updates.</div>
           </div>
+
           <div class="mb-3">
-            <label class="form-label" for="email">Email *</label
-            ><input class="form-control" type="email" id="email" name="email" required />
+            <label class="form-label" for="email">Email *</label>
+            <input class="form-control" type="email" id="email" name="email" required />
           </div>
           <div class="mb-3">
-            <label class="form-label" for="addr">Address *</label
-            ><input
+            <label class="form-label" for="addr">Address *</label>
+            <input
               class="form-control"
               type="text"
               id="addr"
               name="addr"
               placeholder="Area, block, street, house"
-              required
-            />
+              required/>
           </div>
+
           <div class="mb-3">
-            <label class="form-label" for="pay">Payment method</label
-            ><select class="form-select" id="pay" name="pay">
+            <label class="form-label" for="pay">Payment method</label>
+            <select class="form-select" id="pay" name="pay">
               <option>Cash on delivery</option>
               <option>Card (coming soon)</option>
             </select>
           </div>
-          <button class="btn btn-brand" type="submit" href="../index.html">Order</button>
+          <button class="btn btn-brand" type="submit" href="../index.html">Place Order</button>
         </form>
         <div class="col-md-5">
           <h2 class="h4">Order summary</h2>
@@ -149,6 +149,7 @@
       </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../JavaScript/script.js"></script>
     <script>
       document.querySelectorAll("[data-scroll]").forEach(function (b) {
         b.addEventListener("click", function () {
