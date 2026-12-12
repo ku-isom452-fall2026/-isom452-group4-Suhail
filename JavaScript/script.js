@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
   setupSoldOut();
   setupCartIcons();
   setupCartPage();
-  setupShop();
+  setupShop(); setupQuiz();
   setupHeaderSearch();
 });
 
@@ -237,4 +237,44 @@ function setupHeaderSearch() {
     var folder = form.getAttribute("action").replace("coffee-beans.html", "");   // "" or "Pages/"
     window.location.href = folder + page + "?q=" + encodeURIComponent(q);
   });
+}
+
+/* ---------- taste quiz: show the best matching beans (on coffee-beans.html) ---------- */
+var PROFILES = [   // edit these values to match your real beans
+  { key: "adham",    body: "Full",  acidity: "Medium",   sweetness: "High", bitterness: "Low",    notes: ["Caramel", "Nutty"], methods: ["Espresso", "Filter"]},
+  { key: "pradera",  body: "Medium", acidity: "Medium", sweetness: "High",   bitterness: "Low",    notes: ["Fruity"], methods: ["Filter"] },
+  { key: "wafer",    body: "Full",   acidity: "Low",    sweetness: "High", bitterness: "Low", notes: ["Chocolate", "Nutty", "Caramel"], methods: ["Espresso", "Filter"]},
+  { key: "derwaza",  body: "Medium",   acidity: "Medium",    sweetness: "Medium",    bitterness: "High",   notes: ["Caramel", "Nutty", "Fruity", "Chocolate"], methods: ["Espresso", "Filter"] },
+  { key: "bounty",   body: "Full", acidity: "Low",   sweetness: "High",   bitterness: "Low",    notes: ["Chocolate", "Nutty"], methods: ["Espresso", "Filter"] },
+  { key: "afnan",    body: "Medium", acidity: "High", sweetness: "High", bitterness: "Low", notes: ["Fruity", "Floral"], methods: ["Filter"] }
+];
+
+function setupQuiz() {
+  var q = new URLSearchParams(window.location.search);
+  var grid = document.querySelector("main .row.row-cols-1");
+  if (!grid || !q.get("body") || !grid.querySelector(".product-card")) return;
+
+  var picked = q.getAll("notes");
+  var scored = Array.prototype.slice.call(grid.children).map(function (col) {
+    var text = col.textContent.toLowerCase();
+    var p = PROFILES.find(function (x) { return text.indexOf(x.key) !== -1; });
+    var score = 0;
+    if (p) {
+      ["body", "acidity", "sweetness", "bitterness"].forEach(function (k) { if (p[k] === q.get(k)) score++; });
+      picked.forEach(function (n) { if (p.notes.indexOf(n) !== -1) score++; });
+    }
+    return { col: col, score: score };
+  });
+  scored.sort(function (a, b) { return b.score - a.score; });
+
+  scored.forEach(function (item, i) {
+    item.col.style.display = i < 3 && item.score > 0 ? "" : "none";
+    grid.appendChild(item.col);
+  });
+
+  var info = document.createElement("div");
+  info.className = "alert alert-success d-flex justify-content-between align-items-center";
+  info.innerHTML = "<span>Your top matches based on your taste profile.</span>" +
+                   '<a class="btn btn-sm btn-outline-dark" href="coffee-beans.html">Show all beans</a>';
+  grid.parentNode.insertBefore(info, grid);
 }
