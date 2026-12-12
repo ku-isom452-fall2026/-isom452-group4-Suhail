@@ -67,9 +67,11 @@
     <main class="container-xl py-3">
       <h1 class="mb-4">Coffee Tools</h1>
 
-      <button type="button" class="btn p-0 border-0 mb-3 fs-5" data-bs-toggle="offcanvas" data-bs-target="#filterMenu">
-        <i class="bi bi-sliders me-2"></i>Filter and sort
-      </button>
+      <div class="d-flex justify-content-end mb-3">
+        <button type="button" class="btn p-0 border-0 fs-5" data-bs-toggle="offcanvas" data-bs-target="#filterMenu">
+          <i class="bi bi-sliders me-2"></i>Filter and sort
+        </button>
+      </div>
 
       <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
 
@@ -170,8 +172,75 @@
       </div>
     </main>
 
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="filterMenu" ...>
-      ...
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="filterMenu" aria-labelledby="filterTitle">
+      <div class="offcanvas-header border-bottom">
+        <div>
+          <h5 class="offcanvas-title mb-0" id="filterTitle">Filter and sort</h5>
+          <small class="text-muted" id="filterCount"></small>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+
+      <div class="offcanvas-body">
+        <div class="accordion accordion-flush" id="filterAcc">
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accStock">Availability</button>
+            </h2>
+            <div id="accStock" class="accordion-collapse collapse show">
+              <div class="accordion-body">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="fIn" />
+                  <label class="form-check-label" for="fIn" id="fInLabel">In stock</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="fOut" />
+                  <label class="form-check-label" for="fOut" id="fOutLabel">Out of stock</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accPrice">Price</button>
+            </h2>
+            <div id="accPrice" class="accordion-collapse collapse show">
+              <div class="accordion-body">
+                <p class="small text-muted" id="highestPrice"></p>
+                <div class="row g-2">
+                  <div class="col-6">
+                    <label class="form-label small" for="fFrom">From (KWD)</label>
+                    <input class="form-control" type="number" id="fFrom" min="0" step="0.001" />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small" for="fTo">To (KWD)</label>
+                    <input class="form-control" type="number" id="fTo" min="0" step="0.001" />
+                  </div>
+                </div>
+                <div class="text-danger small mt-1" id="priceError"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="form-label" for="sort">Sort by</label>
+          <select class="form-select" id="sort">
+            <option value="default">Default</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+            <option value="name-asc">Alphabetically, A-Z</option>
+            <option value="name-desc">Alphabetically, Z-A</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="border-top p-3 d-flex justify-content-between align-items-center">
+        <button type="button" class="btn btn-link text-dark" id="fClear">Remove all</button>
+        <button type="button" class="btn btn-brand px-5" id="fApply">Apply</button>
+      </div>
     </div>
 
     <footer class="site-footer py-4 mt-4">
