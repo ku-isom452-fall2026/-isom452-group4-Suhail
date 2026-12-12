@@ -56,42 +56,30 @@
       </div>
     </div>
 
-    <main class="container-xl py-3">
-      <h1 class="mb-4">Login / Register</h1>
-      <div class="row g-4">
-        <form class="col-md-6" action="account.html">
-          <h2 class="h4">Login</h2>
-          <div class="mb-3">
-            <label class="form-label" for="le">Email *</label>
-            <input class="form-control" type="email" id="le" name="le" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label" for="lp">Password *</label>
-            <input class="form-control" type="password" id="lp" name="lp" required />
-          </div>
-          <button class="btn btn-brand" type="submit">Login</button>
-        </form>
-        <form class="col-md-6" action="account.html">
-          <h2 class="h4">Create an account</h2>
-          <div class="mb-3">
-            <label class="form-label" for="rn">Full name *</label>
-            <input class="form-control" type="text" id="rn" name="rn" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label" for="re">Email *</label>
-            <input class="form-control" type="email" id="re" name="re" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label" for="rp">Password *</label>
-            <input class="form-control" type="password" id="rp" name="rp" required aria-describedby="rp-h" />
-            <div id="rp-h" class="form-text">At least 8 characters.</div>
-          </div>
-          <div class="mb-3">
-            <label class="form-label" for="rc">Confirm password *</label>
-            <input class="form-control" type="password" id="rc" name="rc" required />
-          </div>
-          <button class="btn btn-brand" type="submit">Register</button>
-        </form>
+    <main class="container-xl py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <h1 class="mb-4">Login</h1>
+
+          <form action="account.html" method="get">
+            <div class="mb-3">
+              <label class="form-label" for="email">Email *</label>
+              <input class="form-control" type="email" id="email" name="email" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="password">Password *</label>
+              <input class="form-control" type="password" id="password" name="password" required />
+            </div>
+
+            <button class="btn btn-brand w-100" type="submit">Login</button>
+          </form>
+
+          <p class="text-center mt-4 mb-0">
+            Don't have an account?
+            <a href="register.html" class="fw-bold text-dark">Create an account</a>
+          </p>
+        </div>
       </div>
     </main>
 
