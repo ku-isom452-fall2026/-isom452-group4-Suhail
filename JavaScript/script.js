@@ -1,10 +1,22 @@
 document.addEventListener("DOMContentLoaded", function () {
   showCartCount();
   setupForms();
+  setupSoldOut();
   setupCartIcons();
   setupCartPage();
   setupShop();
+  setupHeaderSearch();
 });
+
+/* "Sold out" label on any card that has the data-soldout attribute */
+function setupSoldOut() {
+  document.querySelectorAll(".product-card[data-soldout]").forEach(function (card) {
+    var tag = document.createElement("span");
+    tag.className = "badge rounded-pill bg-dark position-absolute top-0 start-0 m-2";
+    tag.textContent = "Sold out";
+    card.appendChild(tag);
+  });
+}
 
 /* ---------- cart counter (saved in the browser) ---------- */
 function getCount() { return parseInt(localStorage.getItem("cartCount"), 10) || 0; }
@@ -128,15 +140,6 @@ function setupShop() {
   function name(col) { return col.querySelector(".small").textContent.trim(); }
   function price(col) { return parseFloat(col.querySelector(".fw-semibold").textContent.replace(/[^\d.]/g, "")); }
 
-  cols.forEach(function (col) {                                // "Sold out" label
-    if (card(col).hasAttribute("data-soldout")) {
-      var tag = document.createElement("span");
-      tag.className = "badge rounded-pill bg-dark position-absolute top-0 start-0 m-2";
-      tag.textContent = "Sold out";
-      card(col).appendChild(tag);
-    }
-  });
-
   function apply() {
     var words = (search ? search.value : typed || "").toLowerCase().split(/\s+/).filter(Boolean);
     var from = f.fFrom.value === "" ? 0 : parseFloat(f.fFrom.value);
@@ -189,4 +192,49 @@ function setupShop() {
   }
   if (roast) roast.addEventListener("change", apply);
   apply();
+}
+
+/* ---------- header search: opens the page that has the product ---------- */
+// add the names of new products here
+var CATALOG = {
+  "coffee-beans.html": [
+    "BlackKnight - Adham Ethiopia 250G", "Soil - La Pradera Colombia 250G", "Ash - Wafer Brazil 250G",
+    "Jebla - Derwaza Brazil 250G", "Ro - Bounty Colombia 250G", "StockRoom - Afnan Yemen 250G"
+  ],
+  "coffee-tools.html": [
+    "Xbloom - Midnight", "Rocket - Espresso R58 TUNE", "Xbloom - Moonlight",
+    "Subminimal - Subscale digital Coffee Dosing Cup", "Xbloom- Paper Filter 100pcs", "Varia - AURA Smart Kettle 0.8L"
+  ]
+};
+
+function setupHeaderSearch() {
+  var bar = document.querySelector("#searchBar");
+  if (!bar) return;
+  var form = bar.querySelector("form"), input = bar.querySelector("input");
+  var msg = document.createElement("div");                     // message under the search box
+  msg.className = "container-xl text-danger small pb-2";
+  bar.appendChild(msg);
+
+  bar.addEventListener("shown.bs.collapse", function () { input.focus(); });
+  input.addEventListener("input", function () { msg.textContent = ""; });
+
+  function has(page, words) {                                  // every word must be in one product name
+    return CATALOG[page].some(function (n) {
+      return words.every(function (w) { return n.toLowerCase().indexOf(w) !== -1; });
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();                                        // stay on this page unless found
+    var q = input.value.trim();
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!q) { msg.textContent = "Please type what you are looking for."; return; }
+
+    var beans = has("coffee-beans.html", words), tools = has("coffee-tools.html", words);
+    if (!beans && !tools) { msg.textContent = "No products found for \u201c" + q + "\u201d."; return; }
+
+    var page = beans && tools ? "bestseller.html" : beans ? "coffee-beans.html" : "coffee-tools.html";
+    var folder = form.getAttribute("action").replace("coffee-beans.html", "");   // "" or "Pages/"
+    window.location.href = folder + page + "?q=" + encodeURIComponent(q);
+  });
 }

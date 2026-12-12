@@ -40,7 +40,14 @@
       </div>
     </header>
 
-     <div class="offcanvas offcanvas-start" tabindex="-1" id="menu" aria-labelledby="menuLabel">
+    <div class="collapse" id="searchBar">
+      <form class="container-xl py-2 d-flex gap-2" action="../Pages/coffee-beans.html" method="get" role="search">
+        <input class="form-control" type="search" name="q" placeholder="Search products..." aria-label="Search products" />
+        <button class="btn btn-brand" type="submit">Search</button>
+      </form>
+    </div>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="menu" aria-labelledby="menuLabel">
       <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="menuLabel">Suhail</h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -61,8 +68,6 @@
 
     <main class="container-xl py-3">
       <h1 class="mb-4">Best Seller</h1>
-
-  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
     
       <button type="button" class="btn p-0 border-0 mb-3 fs-5" data-bs-toggle="offcanvas" data-bs-target="#filterMenu">
         <i class="bi bi-sliders me-2"></i>Filter and sort

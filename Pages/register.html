@@ -16,10 +16,11 @@
           <button class="btn p-0 fs-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Open menu">
             <i class="bi bi-list"></i>
           </button>
-          <a class="ms-auto me-4 text-dark fs-4" href="coffee-beans.html" aria-label="Search">
+          <button class="btn p-0 ms-auto me-4 text-dark fs-4" type="button" data-bs-toggle="collapse" data-bs-target="#searchBar" aria-label="Search">
             <i class="bi bi-search"></i>
-          </a>
+          </button>
         </div>
+
         <a class="logo-text d-flex align-items-center gap-2" href="../index.html">
           <svg width="34" height="34" viewBox="0 0 34 34">
             <path d="M17 3 C27 9 29 22 17 31 C5 22 7 9 17 3Z" fill="#4a2a1a" />
@@ -27,8 +28,8 @@
 
         <div class="d-flex align-items-center justify-content-end flex-fill gap-4 fs-4">
           <a class="text-dark" href="login.html" aria-label="Account">
-          <i class="bi bi-person"></i>
-        </a>
+            <i class="bi bi-person"></i>
+          </a>
           <a class="text-dark position-relative" href="cart.html" aria-label="Cart">
             <i class="bi bi-cart2"></i>
             <span class="badge rounded-pill badge-cart">0</span>
@@ -37,7 +38,14 @@
       </div>
     </header>
 
-     <div class="offcanvas offcanvas-start" tabindex="-1" id="menu" aria-labelledby="menuLabel">
+    <div class="collapse" id="searchBar">
+      <form class="container-xl py-2 d-flex gap-2" action="../Pages/coffee-beans.html" method="get" role="search">
+        <input class="form-control" type="search" name="q" placeholder="Search products..." aria-label="Search products" />
+        <button class="btn btn-brand" type="submit">Search</button>
+      </form>
+    </div>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="menu" aria-labelledby="menuLabel">
       <div class="offcanvas-header">
         <h5 class="offcanvas-title" id="menuLabel">Suhail</h5>
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
