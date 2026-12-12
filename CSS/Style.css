@@ -93,9 +93,6 @@ main {
 }
 
 .product-card {
-  flex: 0 0 calc(25% - 1rem);
-  min-width: 230px;
-  scroll-snap-align: start;
   background: #fff;
   border: 0;
   border-radius: 0.6rem;
@@ -103,6 +100,18 @@ main {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 100%;
+}
+
+.product-row .product-card {
+  flex: 0 0 calc(25% - 1rem);
+  min-width: 230px;
+  scroll-snap-align: start;
+  height: auto;
+}
+
+.product-card > div:last-child {
+  margin-top: auto;
 }
 
 .product-card img {
