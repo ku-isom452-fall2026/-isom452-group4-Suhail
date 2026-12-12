@@ -58,11 +58,18 @@
 
     <main class="container-xl py-3">
       <h1 class="mb-4">Best Seller</h1>
+
+      <button type="button" class="btn btn-outline-dark mb-3" data-bs-toggle="offcanvas" data-bs-target="#filterMenu">
+        <i class="bi bi-sliders me-2"></i>Filter and sort
+      </button>
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
       <form class="row g-3 mb-4" action="#" method="get">
         <div class="col-md-5">
           <label class="form-label" for="q">Search</label>
           <input class="form-control" type="search" id="q" name="q" placeholder="e.g. Jebla" />
         </div>
+
       </form>
 
       <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
